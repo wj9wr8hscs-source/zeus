@@ -10,6 +10,42 @@ struct Observation: Identifiable, Codable {
     var firstSeen: String
     var lastSeen: String
     var source: String
+
+    private enum CodingKeys: String, CodingKey {
+        case mac, ssid, latitude, longitude, source
+        case deviceType = "device_type"
+        case firstSeen = "first_seen"
+        case lastSeen = "last_seen"
+        case legacyId = "id"
+    }
+
+    init(mac: String, ssid: String, latitude: Double?, longitude: Double?,
+         deviceType: String, firstSeen: String, lastSeen: String, source: String) {
+        self.mac = mac; self.ssid = ssid; self.latitude = latitude; self.longitude = longitude
+        self.deviceType = deviceType; self.firstSeen = firstSeen; self.lastSeen = lastSeen; self.source = source
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        _ = try? c.decode(Int.self, forKey: .legacyId)
+        id = UUID()
+        mac = try c.decodeIfPresent(String.self, forKey: .mac) ?? ""
+        ssid = try c.decodeIfPresent(String.self, forKey: .ssid) ?? ""
+        latitude = try c.decodeIfPresent(Double.self, forKey: .latitude)
+        longitude = try c.decodeIfPresent(Double.self, forKey: .longitude)
+        deviceType = try c.decodeIfPresent(String.self, forKey: .deviceType) ?? "unknown"
+        firstSeen = try c.decodeIfPresent(String.self, forKey: .firstSeen) ?? ""
+        lastSeen = try c.decodeIfPresent(String.self, forKey: .lastSeen) ?? ""
+        source = try c.decodeIfPresent(String.self, forKey: .source) ?? ""
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(mac, forKey: .mac); try c.encode(ssid, forKey: .ssid)
+        try c.encodeIfPresent(latitude, forKey: .latitude); try c.encodeIfPresent(longitude, forKey: .longitude)
+        try c.encode(deviceType, forKey: .deviceType); try c.encode(firstSeen, forKey: .firstSeen)
+        try c.encode(lastSeen, forKey: .lastSeen); try c.encode(source, forKey: .source)
+    }
 }
 
 struct ManualTarget: Identifiable, Codable {
@@ -45,11 +81,7 @@ final class CaptureStore: ObservableObject {
 
     func importJSON(_ data: Data, source: String) throws {
         let decoded = try JSONDecoder().decode([Observation].self, from: data)
-        observations.append(contentsOf: decoded.map {
-            Observation(mac: $0.mac, ssid: $0.ssid, latitude: $0.latitude,
-                         longitude: $0.longitude, deviceType: $0.deviceType,
-                         firstSeen: $0.firstSeen, lastSeen: $0.lastSeen, source: source)
-        })
+        observations.append(contentsOf: decoded)
         save()
     }
 
