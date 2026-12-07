@@ -1,0 +1,1 @@
+# La aplicación base solo usa la biblioteca estándar de Python.\n# Dependencias opcionales para futura integración hardware verificada:\n# pyserial>=3.5\n# bleak>=0.21\n
