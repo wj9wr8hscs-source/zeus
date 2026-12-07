@@ -1,0 +1,43 @@
+name: Marauder Wardrive Android APK
+on:
+  push:
+    branches:
+      - feature/marauder-wardrive-android
+    paths:
+      - 'android/marauder_wardrive/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: android/marauder_wardrive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk             build-essential autoconf libtool pkg-config zlib1g-dev             libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+      - name: Run Python checks
+        run: |
+          python -m py_compile main.py core.py
+          python -m unittest discover -s tests -v
+      - name: Install Buildozer
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install buildozer cython
+      - name: Build debug APK
+        run: buildozer android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marauder-Wardrive-Android-debug
+          path: android/marauder_wardrive/bin/*.apk
+          if-no-files-found: error
+          retention-days: 14
