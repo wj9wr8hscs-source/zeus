@@ -1,0 +1,23 @@
+name: Marauder Wardrive iOS build
+on:
+  push:
+    branches:
+      - feature/marauder-wardrive-ios-linux
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild -project ios/MarauderWardrive.xcodeproj -scheme MarauderWardrive -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
