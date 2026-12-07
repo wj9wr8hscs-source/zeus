@@ -10,7 +10,7 @@ class CoreTests(unittest.TestCase):
         self.db.close(); self.tmp.cleanup()
     def test_csv_import_search(self):
         p=Path(self.tmp.name)/"a.csv"
-        p.write_text("BSSID,SSID,Latitude,Longitude,Type\\nAA:BB,Lab,-1.2,2.3,AP\\n",encoding="utf-8")
+        p.write_text("BSSID,SSID,Latitude,Longitude,Type\nAA:BB,Lab,-1.2,2.3,AP\n",encoding="utf-8")
         self.assertEqual(import_csv(self.db,p),1)
         self.assertEqual(len(search(self.db,"Lab")),1)
     def test_json_import(self):
