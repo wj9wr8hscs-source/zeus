@@ -1,0 +1,34 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  A10000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A10000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A10000000000000000000003; productRefGroup = A10000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000005,);};
+  A10000000000000000000003 /* Main Group */ = {isa = PBXGroup; children = (A10000000000000000000006, A10000000000000000000007, A10000000000000000000004); sourceTree = "<group>";};
+  A10000000000000000000006 /* Sources */ = {isa = PBXGroup; path = ..; sourceTree = "<group>"; children = (A10000000000000000000008, A10000000000000000000009, A1000000000000000000000A, A1000000000000000000000B);};
+  A10000000000000000000007 /* Resources */ = {isa = PBXGroup; children = (A1000000000000000000000C); sourceTree = "<group>";};
+  A10000000000000000000004 /* Products */ = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (A1000000000000000000000D);};
+  A10000000000000000000008 /* MarauderWardriveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarauderWardriveApp.swift; sourceTree = "<group>";};
+  A10000000000000000000009 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>";};
+  A1000000000000000000000A /* CaptureStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureStore.swift; sourceTree = "<group>";};
+  A1000000000000000000000B /* TransportDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransportDiscovery.swift; sourceTree = "<group>";};
+  A1000000000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+  A1000000000000000000000D /* MarauderWardrive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarauderWardrive.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A10000000000000000000010 = {isa = PBXBuildFile; fileRef = A10000000000000000000008;};
+  A10000000000000000000011 = {isa = PBXBuildFile; fileRef = A10000000000000000000009;};
+  A10000000000000000000012 = {isa = PBXBuildFile; fileRef = A1000000000000000000000A;};
+  A10000000000000000000013 = {isa = PBXBuildFile; fileRef = A1000000000000000000000B;};
+  A10000000000000000000014 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000010, A10000000000000000000011, A10000000000000000000012, A10000000000000000000013); runOnlyForDeploymentPostprocessing = 0;};
+  A10000000000000000000015 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A10000000000000000000016 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A10000000000000000000005 /* MarauderWardrive */ = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000017; buildPhases = (A10000000000000000000014, A10000000000000000000015, A10000000000000000000016); buildRules = (); dependencies = (); name = MarauderWardrive; productName = MarauderWardrive; productReference = A1000000000000000000000D; productType = "com.apple.product-type.application";};
+  A10000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000018, A10000000000000000000019); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A10000000000000000000017 = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000001A, A1000000000000000000001B); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A10000000000000000000018 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Debug;};
+  A10000000000000000000019 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Release;};
+  A1000000000000000000001A /* Target Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.zeus.marauderwardrive; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0;}; name = Debug;};
+  A1000000000000000000001B /* Target Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.zeus.marauderwardrive; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 16.0;}; name = Release;};
+ };
+ rootObject = A10000000000000000000001;
+}
