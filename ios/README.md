@@ -1,19 +1,27 @@
 # Marauder Wardrive iOS
 
-La versión iOS debe ser una aplicación nativa Swift/SwiftUI. No se intentará empaquetar el programa Python/Kivy como APK ni reutilizarlo como si iOS permitiese acceso genérico a USB/Bluetooth.
+Proyecto nativo SwiftUI para iPhone/iPad. Abrir `MarauderWardrive.xcodeproj` con Xcode en macOS.
 
-## Arquitectura prevista
-- Interfaz SwiftUI con tema oscuro.
-- Persistencia local SQLite/Core Data.
-- Importación/exportación CSV, JSON y GPX con los mismos campos que la versión Linux.
-- Objetivos manuales persistentes y buscador.
-- Capa de transporte separada: USB primero, Bluetooth LE como alternativa.
-- La aplicación visualiza/importa capturas realizadas por Marauder; no realiza escaneo Wi-Fi independiente.
+## Estado de esta primera base
+- Interfaz oscura SwiftUI.
+- Persistencia local de observaciones y objetivos manuales en Application Support.
+- Búsqueda por MAC/BSSID, SSID y tipo.
+- Importación JSON con el esquema exportado por Linux.
+- Descubrimiento BLE mediante CoreBluetooth.
+- Enumeración de accesorios externos visibles para iOS mediante ExternalAccessory.
+- Proyecto Xcode y workflow de compilación para simulador.
 
-## Restricciones de conexión que deben validarse
-- USB en iOS: el acceso serial genérico no está garantizado. Para accesorios externos se requiere un modo compatible con iOS (por ejemplo, ExternalAccessory/MFi y protocolo declarado por el accesorio) o una ruta USB-C/Lightning que iOS exponga a la app.
-- Bluetooth: CoreBluetooth permite BLE; no equivale a Bluetooth Classic/SPP. Se necesitan UUID de servicio/característica y formato real de mensajes del firmware.
-- No se inventarán UUID, comandos ni protocolo. La integración de datos se habilitará cuando se verifique con Marauder V8 ESP32-C5 y firmware original.
+## Pendiente antes de considerar la versión terminada
+- Importación CSV y GPX y exportación desde la interfaz.
+- Cartografía detallada offline de España y representación separada de puntos de observación y track del receptor.
+- Integración de transporte real con Marauder V8 ESP32-C5.
+- Pruebas de instalación en iPhone físico y firma con el Apple ID del usuario.
 
-## Construcción
-Abrir el proyecto iOS en Xcode en macOS, configurar el Bundle Identifier y firmar con el Apple ID del desarrollador. La compilación e instalación requieren Xcode y un dispositivo compatible; no se puede compilar una app iOS desde Linux.
+## USB prioritario y Bluetooth alternativo
+La app muestra primero los accesorios USB que iOS expone y permite descubrir dispositivos BLE. Esto todavía no es una conexión de datos completa:
+- USB en iOS no ofrece un puerto serie genérico a cualquier app. Para comunicación hacen falta un accesorio/protocolo compatible con ExternalAccessory (incluido en el perfil del accesorio) o una vía USB que iOS exponga expresamente.
+- CoreBluetooth cubre BLE, no Bluetooth Classic/SPP. Se necesitan UUID reales de servicio/característica y el formato de mensajes del firmware.
+- No se inventan UUID, comandos ni paquetes. La lectura/escritura se activará tras verificar el protocolo con el Marauder V8 ESP32-C5 y firmware original.
+
+## Compilar
+Abrir `MarauderWardrive.xcodeproj`, seleccionar el destino iOS Simulator o el iPhone conectado, configurar el equipo de firma para dispositivo físico y compilar. La compilación requiere macOS/Xcode; no se puede generar un binario iOS instalable desde Linux.
