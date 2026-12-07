@@ -6,7 +6,7 @@
  objects = {
   A10000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A10000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A10000000000000000000003; productRefGroup = A10000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000005,);};
   A10000000000000000000003 /* Main Group */ = {isa = PBXGroup; children = (A10000000000000000000006, A10000000000000000000007, A10000000000000000000004); sourceTree = "<group>";};
-  A10000000000000000000006 /* Sources */ = {isa = PBXGroup; path = ..; sourceTree = "<group>"; children = (A10000000000000000000008, A10000000000000000000009, A1000000000000000000000A, A1000000000000000000000B);};
+  A10000000000000000000006 /* Sources */ = {isa = PBXGroup; sourceTree = "<group>"; children = (A10000000000000000000008, A10000000000000000000009, A1000000000000000000000A, A1000000000000000000000B);};
   A10000000000000000000007 /* Resources */ = {isa = PBXGroup; children = (A1000000000000000000000C); sourceTree = "<group>";};
   A10000000000000000000004 /* Products */ = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (A1000000000000000000000D);};
   A10000000000000000000008 /* MarauderWardriveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarauderWardriveApp.swift; sourceTree = "<group>";};
