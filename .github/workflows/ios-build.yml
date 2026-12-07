@@ -1,0 +1,56 @@
+name: iOS build
+
+on:
+  push:
+    branches:
+      - review/marauder-wardrive-ios
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator
+        run: |
+          xcodebuild \
+            -project MarauderWardrive.xcodeproj \
+            -scheme MarauderWardrive \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Build for physical iPhone (unsigned validation)
+        run: |
+          xcodebuild \
+            -project MarauderWardrive.xcodeproj \
+            -scheme MarauderWardrive \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DeviceDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Publish iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Marauder-Wardrive-iOS-Simulator
+          path: ${{ runner.temp }}/DerivedData/Build/Products/Debug-iphonesimulator/MarauderWardrive.app
+          if-no-files-found: error
+          retention-days: 14
